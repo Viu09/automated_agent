@@ -57,7 +57,7 @@ export function DayCard({ runs }: { runs: AgentRunRead[] }) {
         </div>
       )}
       <button className="ghost-button wide" type="button">
-        Voir le journal d'execution
+        Voir le journal d’execution
       </button>
     </section>
   );

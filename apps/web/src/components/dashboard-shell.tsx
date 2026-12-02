@@ -79,7 +79,7 @@ export function DashboardShell() {
 
     let cancelled = false;
 
-    async function loadDashboard() {
+    const loadDashboard = async () => {
       setIsLoading(true);
       setDashboardError(null);
 
@@ -120,7 +120,7 @@ export function DashboardShell() {
           setIsLoading(false);
         }
       }
-    }
+    };
 
     void loadDashboard();
     return () => {
@@ -148,7 +148,7 @@ export function DashboardShell() {
     let cancelled = false;
     let timeoutId: number | null = null;
 
-    async function refreshRuns() {
+    const refreshRuns = async () => {
       if (document.visibilityState === "hidden") {
         scheduleNext(45000);
         return;
@@ -169,7 +169,7 @@ export function DashboardShell() {
 
       const hasLiveRuns = runs.some((run) => run.status === "running" || run.status === "queued");
       scheduleNext(hasLiveRuns ? 12000 : 30000);
-    }
+    };
 
     function scheduleNext(delay: number) {
       timeoutId = window.setTimeout(() => {
@@ -390,7 +390,11 @@ export function DashboardShell() {
                     key={card.key}
                     latestRun={latestRunMap[card.key] ?? null}
                     onChange={handleConfigChange}
-                    onSave={handleSaveConfig}
+                    onSave={() => {
+                      if (isRealAgentKey(card.key)) {
+                        void handleSaveConfig(card.key);
+                      }
+                    }}
                     onSelect={() => {
                       if (isRealAgentKey(card.key)) {
                         setActiveAgent(card.key);

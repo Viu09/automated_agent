@@ -5,7 +5,6 @@ import type { FormEvent } from "react";
 import type { AgentListItem, AgentRunRead } from "@/types/api";
 
 import { CATEGORY_TABS, NAV_ITEMS } from "../constants";
-import { getIconNameForAgent } from "../helpers";
 import { AccessCard } from "./access-card";
 import { FooterIndicator, GlobalBadge, RecentAutomationTiles, ScenarioNodes, StatTile } from "./dashboard-panels";
 import { IconGlyph } from "./icon-glyph";
